@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | Hamburgueria e Pizzaria</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_painel.css') }}">
+
+    <script src="{{ url_for('static', filename='admin_painel.js') }}" defer>
+    </script>
+</head>
+
+<body>
+
+    <div class="layout-admin">
+
+        <!-- MENU LATERAL -->
+        <aside class="menu-lateral">
+
+            <div class="logo-admin">
+                <h2>🍔 Hamburgueria</h2>
+                <span>& Pizzaria</span>
+            </div>
+
+            <nav class="navegacao-admin">
+                <a href="{{ url_for('admin.painel') }}" class="menu-item ativo">
+                    Painel geral
+                </a>
+
+                <a href="{{ url_for('admin.pagina_pedidos') }}" class="menu-item">
+                    Pedidos
+                </a>
+            </nav>
+
+            <form action="{{ url_for('admin.logout') }}" method="POST" class="form-logout">
+
+                <input type="hidden" name="csrf_token" value="{{ token_csrf }}">
+
+                <button type="submit" class="btn-sair">
+                    Desligar
+                </button>
+
+            </form>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo-admin">
+
+            <header class="topo-admin">
+                <div>
+                    <h1>Painel administrativo</h1>
+                    <p>Gerencie os pedidos do seu estabelecimento.</p>
+                </div>
+
+                <span class="indicador-sistema">
+                    Área restrita
+                </span>
+            </header>
+
+
+            <!-- INDICADORES OPERACIONAIS -->
+            <section class="grupo-indicadores">
+
+                <div class="cabecalho-indicadores">
+                    <h2>Visão geral</h2>
+                    <p>Acompanhe os pedidos do estabelecimento.</p>
+                </div>
+
+                <div class="indicadores indicadores-operacionais">
+
+                    <article class="card-indicador">
+                        <span>Pedidos hoje</span>
+                        <h2 id="pedidos-hoje">—</h2>
+                        <p>Total de pedidos registrados hoje</p>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Pendentes</span>
+                        <h2 id="pedidos-pendentes">—</h2>
+                        <p>Aguardando atendimento</p>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Em preparo</span>
+                        <h2 id="pedidos-preparo">—</h2>
+                        <p>Pedidos sendo preparados</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- INDICADORES FINANCEIROS -->
+            <section class="grupo-indicadores">
+
+                <div class="cabecalho-indicadores">
+                    <h2>Resumo financeiro de hoje</h2>
+                    <p>Valores dos pedidos registrados hoje.</p>
+                </div>
+
+                <div class="indicadores indicadores-financeiros">
+
+                    <article class="card-indicador">
+                        <span>Valor dos pedidos hoje</span>
+                        <h2 id="faturamento-hoje">—</h2>
+                        <p>Total dos pedidos recebidos hoje</p>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Vendas finalizadas</span>
+                        <h2 id="vendas-finalizadas">—</h2>
+                        <p>Valor dos pedidos de hoje finalizados</p>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Valor em andamento</span>
+                        <h2 id="valor-andamento">—</h2>
+                        <p>Pedidos de hoje ainda em atendimento</p>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Valor cancelado</span>
+                        <h2 id="valor-cancelado">—</h2>
+                        <p>Valor dos pedidos de hoje cancelados</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PEDIDOS -->
+            <section class="secao-pedidos" id="pedidos">
+
+                <div class="cabecalho-pedidos">
+                    <div>
+                        <h2>Pedidos recentes</h2>
+                        <p>Acompanhe os pedidos recebidos.</p>
+                    </div>
+
+                    <button type="button" class="btn-atualizar">
+                        Atualizar pedidos
+                    </button>
+                </div>
+
+                <div class="tabela-container">
+                    <table class="tabela-pedidos">
+
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Horário</th>
+                                <th>Cliente</th>
+                                <th>Entrega</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-pedidos">
+                            <tr>
+                                <td colspan="7" class="mensagem-vazia">
+                                    Aguardando conexão com os pedidos...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL DE VISUALIZAÇÃO DO PEDIDO -->
+    <div id="modal-visualizar-pedido" class="modal-visualizacao" hidden>
+
+        <div class="modal-visualizacao-conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-visualizacao">
+
+            <div class="modal-visualizacao-topo">
+
+                <h2 id="titulo-visualizacao">
+                    Detalhes do pedido
+                </h2>
+
+                <button type="button" id="fechar-visualizacao" class="fechar-visualizacao" aria-label="Fechar detalhes">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="conteudo-visualizacao"></div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

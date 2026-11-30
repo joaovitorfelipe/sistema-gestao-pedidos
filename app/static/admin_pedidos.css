@@ -1,0 +1,848 @@
+
+/* Reutiliza o visual do painel administrativo */
+@import url("./admin_painel.css");
+
+/* =========================================
+   FILTROS DOS PEDIDOS
+========================================= */
+
+.filtros-pedidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filtro {
+    padding: 11px 17px;
+    border: 1px solid #E8E4DD;
+    background-color: #FFFFFF;
+    color: #555555;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filtro:hover {
+    border-color: #B99A65;
+    color: #202020;
+}
+
+.filtro.ativo {
+    background-color: #202020;
+    border-color: #202020;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   ÁREA DE PEDIDOS
+========================================= */
+
+#conteudo-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#conteudo-pedidos .mensagem-vazia {
+    padding: 45px 15px;
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+}
+
+/* =========================================
+   FUTUROS CARTÕES DE PEDIDOS
+========================================= */
+
+.cartao-pedido {
+    border: 1px solid #E8E4DD;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #FFFFFF;
+}
+
+.cabecalho-cartao {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.numero-pedido {
+    font-size: 18px;
+    font-weight: 700;
+    color: #202020;
+}
+
+.informacoes-pedido {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+    .filtros-pedidos {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .filtro {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .cartao-pedido {
+        padding: 16px;
+    }
+}
+
+
+/* =========================================
+   BOTÃO DE DETALHES
+========================================= */
+
+.btn-detalhes {
+    margin-top: 16px;
+    padding: 10px 16px;
+    background-color: #202020;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-detalhes:hover {
+    background-color: #B99A65;
+    color: #202020;
+}
+
+/* =========================================
+   MODAL DE DETALHES
+========================================= */
+
+.modal-pedido {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-pedido[hidden] {
+    display: none;
+}
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E8E4DD;
+}
+
+.modal-cabecalho h2 {
+    font-size: 22px;
+}
+
+.btn-fechar-modal {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #777777;
+}
+
+.btn-fechar-modal:hover {
+    color: #202020;
+}
+
+.modal-informacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.modal-informacoes p {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#detalhes-pedido h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.lista-itens-modal {
+    border-top: 1px solid #E8E4DD;
+    border-bottom: 1px solid #E8E4DD;
+}
+
+.item-modal,
+.total-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    font-size: 14px;
+}
+
+.item-modal + .item-modal {
+    border-top: 1px solid #F0EDE7;
+}
+
+.total-modal {
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+    .modal-conteudo {
+        padding: 20px;
+    }
+
+    .modal-cabecalho h2 {
+        font-size: 19px;
+    }
+}
+
+/* BOTÃO DE ATUALIZAÇÃO DE STATUS */
+
+.btn-atualizar-status {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background-color: #202020;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-atualizar-status:hover:not(:disabled) {
+    background-color: #B99A65;
+    color: #202020;
+}
+
+.btn-atualizar-status:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* BOTÃO DE CANCELAMENTO */
+
+.btn-cancelar-pedido {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+
+    background-color: #C0392B;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancelar-pedido:hover:not(:disabled) {
+    background-color: #A93226;
+}
+
+.btn-cancelar-pedido:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* NOTIFICAÇÃO DE PEDIDOS */
+
+.notificacao-pedido {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+
+    background-color: #202020;
+    color: #FFFFFF;
+
+    padding: 15px 25px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+
+    z-index: 2000;
+    max-width: calc(100% - 32px);
+}
+
+.notificacao-pedido.visivel {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* JANELA DE CONFIRMAÇÃO */
+
+.modal-cancelamento {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-cancelamento[hidden] {
+    display: none;
+}
+
+.confirmacao-conteudo {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.confirmacao-icone {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #FBE2E0;
+    color: #C0392B;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.confirmacao-conteudo h2 {
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.confirmacao-conteudo p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.confirmacao-aviso {
+    margin-top: 12px;
+    color: #777777;
+}
+
+.confirmacao-botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.confirmacao-botoes button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#voltar-cancelamento {
+    border: 1px solid #E8E4DD;
+    background: #F3EFE7;
+    color: #202020;
+}
+
+#confirmar-cancelamento {
+    border: none;
+    background: #C0392B;
+    color: #FFFFFF;
+}
+
+#confirmar-cancelamento:hover:not(:disabled) {
+    background: #A93226;
+}
+
+#confirmar-cancelamento:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .confirmacao-conteudo {
+        padding: 24px 20px;
+    }
+}
+
+
+/* =========================================
+   POPUP DE NOVO PEDIDO
+========================================= */
+
+.popup-novo-pedido {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 2500;
+
+    width: 350px;
+    max-width: calc(100vw - 30px);
+    padding: 19px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #D9C6A4;
+    border-radius: 13px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.popup-novo-pedido[hidden] {
+    display: none;
+}
+
+.popup-novo-pedido.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.popup-topo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.popup-icone {
+    font-size: 23px;
+}
+
+.popup-textos {
+    flex: 1;
+}
+
+.popup-textos strong {
+    font-size: 14px;
+    color: #202020;
+}
+
+.popup-textos p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #777777;
+}
+
+.popup-fechar {
+    border: none;
+    background: transparent;
+    color: #777777;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.popup-fechar:hover {
+    color: #202020;
+}
+
+.popup-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 19px;
+    padding-top: 14px;
+
+    border-top: 1px solid #E8E4DD;
+}
+
+.popup-rodape strong {
+    font-size: 17px;
+    color: #202020;
+}
+
+#popup-visualizar {
+    border: none;
+    background: transparent;
+    color: #202020;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#popup-visualizar:hover {
+    color: #B99A65;
+}
+
+@media (max-width: 480px) {
+    .popup-novo-pedido {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        width: auto;
+    }
+}
+
+/* =========================================
+   AGRUPAMENTO DOS PEDIDOS POR DATA
+========================================= */
+
+.separador-data {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 12px;
+    padding: 12px 15px;
+
+    background-color: #F5F0E7;
+    border: 1px solid #E8DFCF;
+    border-radius: 9px;
+}
+
+.separador-data strong {
+    font-size: 14px;
+    color: #202020;
+}
+
+.separador-data span {
+    color: #777777;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .separador-data {
+        padding: 11px 12px;
+    }
+
+    .separador-data strong {
+        font-size: 13px;
+    }
+
+    .separador-data span {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   PAGINAÇÃO DOS PEDIDOS
+========================================= */
+
+.paginacao-pedidos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 30px;
+    padding-top: 22px;
+
+    border-top: 1px solid #E8E4DD;
+}
+
+.btn-paginacao {
+    padding: 11px 18px;
+
+    background-color: #202020;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-paginacao:hover:not(:disabled) {
+    background-color: #B99A65;
+    color: #202020;
+}
+
+.btn-paginacao:disabled {
+    background-color: #E8E4DD;
+    color: #999999;
+    cursor: not-allowed;
+}
+
+#informacao-pagina {
+    min-width: 110px;
+    text-align: center;
+
+    color: #555555;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .paginacao-pedidos {
+        gap: 10px;
+    }
+
+    .btn-paginacao {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    #informacao-pagina {
+        min-width: auto;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   BUSCA DE PEDIDOS
+========================================= */
+
+.area-busca-pedidos {
+    width: 100%;
+    margin: 22px 0 18px;
+}
+
+.campo-busca-pedidos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 0 16px;
+
+    background: #FFFFFF;
+    border: 1px solid #DDD8CF;
+    border-radius: 10px;
+
+    transition: border-color 0.2s;
+}
+
+.campo-busca-pedidos:focus-within {
+    border-color: #B99A65;
+}
+
+.icone-busca {
+    font-size: 17px;
+}
+
+#busca-pedidos {
+    width: 100%;
+    padding: 15px 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #202020;
+    font-size: 14px;
+}
+
+#busca-pedidos::placeholder {
+    color: #999999;
+}
+
+@media (max-width: 480px) {
+    .campo-busca-pedidos {
+        max-width: 100%;
+    }
+
+    #busca-pedidos {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   BOTÃO CONFIRMAR PAGAMENTO
+========================================= */
+
+.btn-confirmar-pagamento {
+    display: block;
+    width: 100%;
+
+    margin-top: 12px;
+    padding: 14px 18px;
+
+    background: #287A55;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-confirmar-pagamento:hover:not(:disabled) {
+    background: #1F6244;
+}
+
+.btn-confirmar-pagamento:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   MODAL DE CONFIRMAÇÃO DE PAGAMENTO
+========================================= */
+
+.modal-confirmar-pagamento[hidden] {
+    display: none !important;
+}
+
+.modal-confirmar-pagamento {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.confirmacao-pagamento-conteudo {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px;
+
+    background: #FFFFFF;
+    color: #202020;
+
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.confirmacao-pagamento-conteudo h2 {
+    margin: 0 0 15px;
+    font-size: 22px;
+}
+
+.confirmacao-pagamento-conteudo p {
+    margin: 0 0 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.aviso-confirmacao-pagamento {
+    color: #777777;
+}
+
+.acoes-confirmacao-pagamento {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.acoes-confirmacao-pagamento button {
+    flex: 1;
+    padding: 13px 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#voltar-confirmar-pagamento {
+    background: #EAE7E2;
+    color: #202020;
+}
+
+#voltar-confirmar-pagamento:hover {
+    background: #DCD6CC;
+}
+
+#aceitar-confirmar-pagamento {
+    background: #287A55;
+    color: #FFFFFF;
+}
+
+#aceitar-confirmar-pagamento:hover {
+    background: #1F6244;
+}
+
+@media (max-width: 480px) {
+    .confirmacao-pagamento-conteudo {
+        padding: 22px;
+    }
+
+    .acoes-confirmacao-pagamento {
+        flex-direction: column;
+    }
+}

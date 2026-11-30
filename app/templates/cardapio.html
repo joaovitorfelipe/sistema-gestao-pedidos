@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cardapio.css') }}">
+</head>
+
+<body>
+
+    <div class="notificacao-carrinho" id="notificacao-carrinho" role="status" aria-live="polite"></div>
+
+    <header class="cabecalho">
+        <h1>Hamburgueria & Pizzaria</h1>
+        <p>O melhor sabor para você!</p>
+    </header>
+
+    <main class="cardapio">
+
+        <h1>Nosso Cardápio</h1>
+
+        <section class="lista-produtos">
+
+            {% for produto in produtos %}
+            {% if produto[6] %}
+
+            <article class="produto-card">
+
+                <img src="{{ url_for('static', filename='img/' ~ produto[5]) }}" alt="{{ produto[1] }}">
+
+                <div class="produto-info">
+
+                    <h2>{{ produto[1] }}</h2>
+
+                    <p>{{ produto[2] }}</p>
+
+                    <span class="categoria">
+                        {{ produto[4] }}
+                    </span>
+
+                    <p class="preco">
+                        R$ {{ produto[3] }}
+                    </p>
+
+                    <button type="button"
+                        class="btn-adicionar" 
+                        data-id="{{ produto[0] }}" 
+                        data-nome="{{ produto[1] }}"
+                        data-preco="{{ produto[3] }}" 
+                        data-imagem="{{ url_for('static', filename='img/' ~ produto[5]) }}">
+                        Adicionar ao pedido
+                    </button>
+
+                </div>
+
+            </article>
+
+            {% endif %}
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <aside class="barra-carrinho" id="barra-carrinho" hidden>
+
+        <div class="resumo-carrinho">
+
+            <span id="quantidade-itens">0 itens</span>
+
+            <strong id="valor-total">R$ 0,00</strong>
+
+            <a href="/carrinho" class="btn-ver-carrinho">
+                Ver carrinho
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <script src="{{ url_for('static', filename='cardapio.js') }}"></script>
+</body>
+
+</html>

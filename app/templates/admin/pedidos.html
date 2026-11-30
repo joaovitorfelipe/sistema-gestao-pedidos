@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar Pedidos | Hamburgueria e Pizzaria</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_pedidos.css') }}">
+
+    <script src="{{ url_for('static', filename='admin_pedidos.js') }}" defer>
+    </script>
+</head>
+
+<body>
+
+    <div class="layout-admin">
+
+        <aside class="menu-lateral">
+
+            <div class="logo-admin">
+                <h2>🍔 Hamburgueria</h2>
+                <span>& Pizzaria</span>
+            </div>
+
+            <nav class="navegacao-admin">
+                <a href="{{ url_for('admin.painel') }}" class="menu-item">
+                    Painel geral
+                </a>
+
+                <a href="{{ url_for('admin.pagina_pedidos') }}" class="menu-item ativo" aria-current="page">
+                    Pedidos
+                </a>
+            </nav>
+
+            <form action="{{ url_for('admin.logout') }}" method="POST" class="form-logout">
+
+                <input type="hidden" name="csrf_token" value="{{ token_csrf }}">
+
+                <button type="submit" class="btn-sair">
+                    Sair da conta
+                </button>
+
+            </form>
+
+        </aside>
+
+        <main class="conteudo-admin">
+
+            <header class="topo-admin">
+                <div>
+                    <h1>Gerenciar pedidos</h1>
+                    <p>Acompanhe e organize os pedidos recebidos.</p>
+                </div>
+
+                <span class="indicador-sistema">
+                    Área restrita
+                </span>
+            </header>
+
+            <section class="secao-pedidos">
+
+                <div class="cabecalho-pedidos">
+                    <div>
+                        <h2>Todos os pedidos</h2>
+                        <p>Consulte os detalhes e acompanhe o preparo.</p>
+                    </div>
+                </div>
+
+
+
+                <!-- BUSCA DE PEDIDOS -->
+                <div class="area-busca-pedidos">
+
+                    <div class="campo-busca-pedidos">
+
+                        <span class="icone-busca" aria-hidden="true">
+                            &#128269;
+                        </span>
+
+                        <input type="search" id="busca-pedidos" placeholder="Buscar por número ou nome do cliente..."
+                            aria-label="Buscar pedidos" autocomplete="off" maxlength="100">
+
+                    </div>
+
+                </div>
+
+                <div class="filtros-pedidos">
+                    <button type="button" class="filtro ativo">
+                        Todos
+                    </button>
+
+                    <button type="button" class="filtro">
+                        Pendentes
+                    </button>
+
+                    <button type="button" class="filtro">
+                        Em preparo
+                    </button>
+
+                    <button type="button" class="filtro">
+                        Prontos
+                    </button>
+
+                    <button type="button" class="filtro">
+                        Finalizados
+                    </button>
+
+                    <button type="button" class="filtro">
+                        Cancelados
+                    </button>
+                </div>
+
+
+                <!-- LISTA DE PEDIDOS -->
+                <div id="conteudo-pedidos">
+                    <p class="mensagem-vazia">
+                        Carregando pedidos...
+                    </p>
+                </div>
+
+                <!-- PAGINAÇÃO -->
+                <nav class="paginacao-pedidos" aria-label="Navegação entre páginas de pedidos">
+
+                    <button type="button" id="pagina-anterior" class="btn-paginacao" disabled>
+                        ← Anterior
+                    </button>
+
+                    <span id="informacao-pagina" aria-live="polite">
+                        Página 1 de 1
+                    </span>
+
+                    <button type="button" id="proxima-pagina" class="btn-paginacao" disabled>
+                        Próxima →
+                    </button>
+
+                </nav>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JANELA DE DETALHES DO PEDIDO -->
+    <div id="modal-pedido" class="modal-pedido" hidden>
+
+        <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+
+            <div class="modal-cabecalho">
+                <h2 id="titulo-modal">Detalhes do pedido</h2>
+
+                <button type="button" id="fechar-modal" class="btn-fechar-modal" aria-label="Fechar detalhes">
+                    &times;
+                </button>
+            </div>
+
+            <div id="detalhes-pedido">
+                <!-- Preenchido pelo JavaScript -->
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFICAÇÃO DE CANCELAMENTO -->
+    <div id="notificacao-pedido" class="notificacao-pedido" role="status" aria-live="polite"></div>
+
+    <!-- CONFIRMAÇÃO DE CANCELAMENTO -->
+    <div id="modal-cancelamento" class="modal-cancelamento" hidden>
+
+        <div class="confirmacao-conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-cancelamento"
+            aria-describedby="descricao-cancelamento">
+
+            <div class="confirmacao-icone">!</div>
+
+            <h2 id="titulo-cancelamento">Cancelar pedido?</h2>
+
+            <p id="descricao-cancelamento">
+                Tem certeza de que deseja cancelar este pedido?
+            </p>
+
+            <p class="confirmacao-aviso">
+                O pedido permanecerá no histórico como cancelado.
+                Essa ação não poderá ser desfeita pelo painel.
+            </p>
+
+            <div class="confirmacao-botoes">
+                <button type="button" id="voltar-cancelamento">
+                    Voltar
+                </button>
+
+                <button type="button" id="confirmar-cancelamento">
+                    Cancelar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- NOTIFICAÇÃO DE NOVO PEDIDO -->
+    <div id="popup-novo-pedido" class="popup-novo-pedido" role="status" aria-live="polite" hidden>
+
+        <div class="popup-topo">
+            <div class="popup-icone">🛍️</div>
+
+            <div class="popup-textos">
+                <strong>Novo pedido recebido!</strong>
+                <p id="popup-descricao"></p>
+            </div>
+
+            <button type="button" id="fechar-popup-novo" class="popup-fechar" aria-label="Fechar notificação">
+                &times;
+            </button>
+        </div>
+
+        <div class="popup-rodape">
+            <strong id="popup-valor"></strong>
+
+            <button type="button" id="popup-visualizar">
+                Visualizar pedido →
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- CONFIRMAÇÃO DE PAGAMENTO -->
+    <div id="modal-confirmar-pagamento" class="modal-confirmar-pagamento" hidden>
+
+        <div class="confirmacao-pagamento-conteudo" role="dialog" aria-modal="true"
+            aria-labelledby="titulo-confirmar-pagamento">
+
+            <h2 id="titulo-confirmar-pagamento">
+                Confirmar pagamento
+            </h2>
+
+            <p id="descricao-confirmar-pagamento">
+                Deseja confirmar o recebimento?
+            </p>
+
+            <p class="aviso-confirmacao-pagamento">
+                Confirme somente se o pagamento realmente
+                foi recebido.
+            </p>
+
+            <div class="acoes-confirmacao-pagamento">
+
+                <button type="button" id="voltar-confirmar-pagamento">
+                    Voltar
+                </button>
+
+                <button type="button" id="aceitar-confirmar-pagamento">
+                    Sim, confirmar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

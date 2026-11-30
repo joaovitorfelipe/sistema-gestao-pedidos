@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar Pedido</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>Finalizar Pedido</h1>
+        <p>Estamos quase lá! Confira seus dados.</p>
+    </header>
+
+    <main class="checkout">
+        <a href="{{ url_for('carrinho') }}" class="voltar-carrinho">
+            ← Voltar ao carrinho
+        </a>
+        <section class="painel-checkout resumo-checkout">
+
+            <h2>Resumo do pedido</h2>
+
+            <div id="produtos-checkout"></div>
+
+            <div class="total-checkout">
+                <strong>Total</strong>
+                <strong id="valor-total-checkout">R$ 0,00</strong>
+            </div>
+
+        </section>
+
+        <section class="painel-checkout">
+
+            <h2>Dados do cliente</h2>
+
+            <form id="form-checkout">
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(27) 99999-9999" maxlength="15"
+                        inputmode="numeric" autocomplete="tel" required>
+                </div>
+
+                <h2>Tipo de entrega</h2>
+
+                <div class="opcoes-entrega">
+                    <label>
+                        <input type="radio" name="entrega" value="retirada" checked>
+                        Retirar no estabelecimento
+                    </label>
+
+                    <label>
+                        <input type="radio" name="entrega" value="delivery">
+                        Entregar em Casa
+                    </label>
+                </div>
+
+                <div id="campos-endereco" hidden>
+
+                    <h2>Endereço de entrega</h2>
+
+                    <div class="campo">
+                        <label for="rua">Rua e número</label>
+                        <input type="text" id="rua" name="rua">
+                    </div>
+
+                    <div class="campo">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro">
+                    </div>
+
+                    <div class="campo">
+                        <label for="complemento">Complemento</label>
+                        <input type="text" id="complemento" name="complemento">
+                    </div>
+
+                </div>
+
+                <h2>Forma de pagamento</h2>
+
+                <div class="campo">
+                    <label for="pagamento">Escolha uma opção</label>
+
+                    <select id="pagamento" name="pagamento" required>
+                        <option value="">Selecione</option>
+                        <option value="pix">Pix</option>
+                        <option value="dinheiro">Dinheiro</option>
+                        <option value="cartao">Cartão</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-confirmar">
+                    Confirmar pedido
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='checkout.js') }}"></script>
+</body>
+
+</html>

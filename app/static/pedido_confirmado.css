@@ -1,0 +1,116 @@
+
+:root {
+    --preto: #202020;
+    --bege: #F3EFE7;
+    --branco: #FFFFFF;
+    --cinza: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bege);
+    color: var(--preto);
+}
+
+.confirmacao {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.cartao-confirmacao {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 28px;
+
+    background-color: var(--branco);
+    border-radius: 16px;
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.icone-sucesso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 22px;
+
+    border-radius: 50%;
+    background-color: #E8F5E9;
+    color: #278044;
+}
+
+.cartao-confirmacao h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.mensagem {
+    color: var(--cinza);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 26px;
+}
+
+.numero-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 22px;
+    margin-bottom: 24px;
+
+    border-radius: 10px;
+    background-color: var(--bege);
+}
+
+.numero-pedido span {
+    font-size: 13px;
+    color: var(--cinza);
+}
+
+.numero-pedido strong {
+    font-size: 30px;
+}
+
+.btn-cardapio {
+    display: block;
+    padding: 16px;
+
+    background-color: var(--preto);
+    color: var(--branco);
+
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease;
+}
+
+.btn-cardapio:hover {
+    background-color: #B99A65;
+    color: var(--preto);
+}
+
+@media (max-width: 599px) {
+    .cartao-confirmacao {
+        padding: 30px 20px;
+    }
+
+    .cartao-confirmacao h1 {
+        font-size: 23px;
+    }
+}

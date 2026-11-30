@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Carrinho</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='carrinho.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>Meu Carrinho</h1>
+        <p>Confira seu pedido antes de continuar.</p>
+    </header>
+
+    <main class="carrinho">
+
+        <section class="painel-carrinho">
+
+            <div class="topo-carrinho">
+
+                <div>
+                    <p>Seu pedido em</p>
+                    <h2>Hamburgueria & Pizzaria</h2>
+                </div>
+
+                <a href="/cardapio" class="voltar-cardapio">
+                    Ver Cardápio
+                </a>
+
+            </div>
+
+            <hr class="divisor">
+
+            <section id="lista-carrinho">
+            </section>
+
+            <div class="resumo-pedido">
+
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <span id="subtotal-carrinho">R$ 0,00</span>
+                </div>
+
+                <div class="linha-resumo total">
+                    <strong>Total</strong>
+                    <strong id="total-carrinho">R$ 0,00</strong>
+                </div>
+
+            </div>
+
+            <button type="button" class="btn-continuar" disabled>
+                Continuar pedido
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='carrinho.js') }}"></script>
+
+</body>
+
+</html>

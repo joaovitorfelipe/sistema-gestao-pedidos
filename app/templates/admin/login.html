@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Administrativo</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_login.css') }}">
+
+    <script src="{{ url_for('static', filename='admin_login.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <main class="pagina-login">
+
+        <section class="cartao-login">
+
+            <div class="icone-login" aria-hidden="true">🔒</div>
+
+            <h1>Área Administrativa</h1>
+
+            <p class="subtitulo">
+                Hamburgueria & Pizzaria
+            </p>
+
+            <form id="form-login">
+
+                <div class="campo">
+                    <label for="usuario">Usuário</label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        autocomplete="username"
+                        maxlength="50"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <p id="mensagem-login"
+                   role="alert"
+                   aria-live="polite"></p>
+
+                <button type="submit" class="btn-entrar">
+                    Entrar
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

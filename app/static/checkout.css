@@ -1,0 +1,283 @@
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+:root {
+    --preto: #202020;
+    --bege: #F3EFE7;
+    --branco: #FFFFFF;
+    --dourado: #B99A65;
+    --cinza: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bege);
+    color: var(--preto);
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+    background-color: var(--preto);
+    color: var(--branco);
+    text-align: center;
+    padding: 40px 16px;
+    border-bottom: 3px solid var(--dourado);
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cabecalho p {
+    color: #D0C7B8;
+    font-size: 14px;
+}
+
+/* =========================
+   CHECKOUT
+========================= */
+
+.checkout {
+    width: 100%;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 0 16px;
+}
+
+.painel-checkout {
+    background-color: var(--branco);
+    padding: 30px;
+    border: 1px solid #E8E2D8;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+}
+
+.painel-checkout h2 {
+    font-size: 19px;
+    margin: 25px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E8E2D8;
+}
+
+.painel-checkout > h2:first-child {
+    margin-top: 0;
+}
+
+/* =========================
+   CAMPOS DO FORMULÁRIO
+========================= */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 14px;
+
+    border: 1px solid #DDD6CB;
+    border-radius: 8px;
+
+    background-color: var(--branco);
+    color: var(--preto);
+
+    font-size: 15px;
+    font-family: inherit;
+
+    transition: border-color 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid var(--dourado);
+    outline-offset: 1px;
+    border-color: var(--dourado);
+}
+
+/* =========================
+   OPÇÕES DE ENTREGA
+========================= */
+
+.opcoes-entrega {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.opcoes-entrega label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1;
+    padding: 16px;
+
+    border: 1px solid #DDD6CB;
+    border-radius: 8px;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.opcoes-entrega input {
+    accent-color: var(--dourado);
+}
+
+/* =========================
+   ENDEREÇO
+========================= */
+
+#campos-endereco[hidden] {
+    display: none;
+}
+
+/* =========================
+   BOTÃO CONFIRMAR
+========================= */
+
+.btn-confirmar {
+    width: 100%;
+    margin-top: 15px;
+    padding: 16px;
+
+    background-color: var(--preto);
+    color: var(--branco);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.btn-confirmar:hover {
+    background-color: var(--dourado);
+    color: var(--preto);
+}
+
+.btn-confirmar:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 599px) {
+
+    .cabecalho {
+        padding: 30px 16px;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .checkout {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .painel-checkout {
+        padding: 22px 16px;
+    }
+
+    .opcoes-entrega {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* =========================
+   RESUMO DO PEDIDO
+========================= */
+
+.resumo-checkout {
+    margin-bottom: 24px;
+}
+
+.resumo-checkout h2 {
+    margin-top: 0;
+}
+
+#produtos-checkout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.item-resumo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.item-resumo strong {
+    white-space: nowrap;
+}
+
+.total-checkout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 18px;
+    border-top: 1px solid #E8E2D8;
+
+    font-size: 17px;
+}
+
+.total-checkout strong:last-child {
+    color: #947443;
+}
+
+/* =========================
+   VOLTAR AO CARRINHO
+========================= */
+
+.voltar-carrinho {
+    display: inline-block;
+    margin-bottom: 20px;
+
+    color: #947443;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.voltar-carrinho:hover {
+    color: var(--preto);
+    text-decoration: underline;
+}

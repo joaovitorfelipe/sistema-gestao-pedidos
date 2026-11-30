@@ -1,0 +1,169 @@
+
+:root {
+    --preto: #202020;
+    --bege: #F3EFE7;
+    --branco: #FFFFFF;
+    --dourado: #B99A65;
+    --cinza: #777777;
+    --vermelho: #C0392B;
+    --verde: #27864D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bege);
+    color: var(--preto);
+}
+
+/* Página centralizada */
+
+.pagina-2fa {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Cartão de verificação */
+
+.cartao-2fa {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--branco);
+    padding: 40px 32px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Ícone */
+
+.icone-2fa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 22px;
+    background-color: var(--preto);
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+/* Textos */
+
+h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Campo do código */
+
+.campo {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input {
+    width: 100%;
+    height: 55px;
+    padding: 12px;
+    border: 1px solid #D8D8D8;
+    border-radius: 9px;
+    outline: none;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 8px;
+    transition: border-color 0.2s;
+}
+
+.campo input:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(185, 154, 101, 0.15);
+}
+
+/* Mensagens */
+
+#mensagem-2fa {
+    min-height: 20px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--vermelho);
+}
+
+/* Botão */
+
+.btn-verificar {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--preto);
+    color: var(--branco);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-verificar:hover {
+    background-color: var(--dourado);
+}
+
+.btn-verificar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Voltar */
+
+.voltar-login {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--cinza);
+    text-decoration: none;
+}
+
+.voltar-login:hover {
+    color: var(--preto);
+    text-decoration: underline;
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+    .cartao-2fa {
+        padding: 32px 22px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .campo input {
+        font-size: 22px;
+    }
+}
